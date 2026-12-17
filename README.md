@@ -30,7 +30,7 @@ The following is a generalized list of contributions from each student. It was v
 | Audrey | Character, Player, Warrior and Game Manager classes; UML diagram and general documentation  |
 | Swan | Item, Health Potion, Inventory, and Inventory Manager classes |
 | Kyle | Mage class, console interface implementation, documentation |
-| Francisco | |
+| Francisco Garcia | Match summary statistics service, console summary command, regression tests, and UML documentation |
 | Jason | Battlefield, Coordinate, Tile, and Archer classes; Readme documentation |
 
 
@@ -68,6 +68,7 @@ Some of the more prominent classes used in the program are listed below:
 | Movement Controller | Manages and governs character movement. For example, checks that a unit destination is valid and that the unit has the required movement range to reach it.  |
 | Pathfinder | Searches for and confirms that a valid movement path exists for a unit.  |
 | Combat Controller | Manages unit combat and special ability use. Checks for valid attack ranges and possible line-of-sight blocking (doubly important for units like Archer). |
+| Match Summary | Produces immutable per-player snapshots of surviving units and total health. |
 | Turn Movement Coordinator | Responsible for pairing and coordinating movement validation to the current game turn; works in sync with Game Manager.  |
 
 ### Test Classes  
@@ -79,6 +80,7 @@ These help assist with the overall integrity of the program by confirming that d
 | Exception Test | Validates that the custom exceptions are working with unit movement and actions. |
 | Game Manager Integration Test | Tests for movement/action ownership, combat, defenses, and cooldowns. |
 | Mage Healing Integration Test | Validates the Mage unit's healing parameters such as choosing a valid target, not consuming the unit's action on a failed heal, capping healing amount, etc. |
+| Match Summary Test | Checks per-player health and survival totals, input validation, and snapshot immutability. |
 | Pathfinder Test | Validates that unit movement and pathing is working as expected. |
 | Real Movement Integration Test | Checks that obstacles and edge movement work as expected. |
 | Turn Movement Test | Confirms that a player unit's movement is correctly calculated and the move-to destination location is valid. |
@@ -114,7 +116,7 @@ Requires **JDK 21** and a terminal opened in the repository root. No external Ja
 bash scripts/run-game.sh
 ```
 
-This launches the two-player console game. Type `help` to see available commands and `status` for player and character details. Typical commands include `select 1`, `move 1 0`, `attack 4`, `special` (Warrior Shield), `defend`, `potion 1`, `transfer 2 1`, `end`, and `quit`. An attack or movement can only succeed if the game rules permit it. The current player and turn number are displayed. Defend does **not** end the turn; use `end` to hand control to the other player.
+This launches the two-player console game. Type `help` to see available commands, `status` for player and character details, or `summary` for per-player match totals. The summary also appears when the game ends. Typical commands include `select 1`, `move 1 0`, `attack 4`, `special` (Warrior Shield), `defend`, `potion 1`, `transfer 2 1`, `end`, and `quit`. An attack or movement can only succeed if the game rules permit it. The current player and turn number are displayed. Defend does **not** end the turn; use `end` to hand control to the other player.
 
 ### Illustrated Swing edition (optional graphical interface)
 
@@ -232,3 +234,7 @@ More to be added later...
 ## Interface design
 
 `model.Usable` is the item-effect interface. `Item` implements it, concrete items such as `HealthPotion` supply the `use(Character)` behavior, and `InventoryManager` calls that contract through a `Usable` reference. This allows additional item effects without rewriting inventory use logic.
+
+### Match summary verification
+
+Run `bash scripts/run-match-summary-tests.sh` for the summary regression tests. The focused class diagram is in `docs/MatchSummary.puml` and the final page of `docs/UML.pdf`.

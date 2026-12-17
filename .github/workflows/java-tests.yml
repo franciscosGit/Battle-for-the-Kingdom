@@ -47,3 +47,6 @@ jobs:
 
       - name: Run complete console game and visual asset tests
         run: bash scripts/run-visual-tests.sh
+
+      - name: Run match summary tests
+        run: bash scripts/run-match-summary-tests.sh

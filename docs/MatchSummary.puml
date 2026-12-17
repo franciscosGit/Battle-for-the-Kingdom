@@ -1,0 +1,35 @@
+@startuml
+title Match summary
+class ConsoleGame {
+  - summary() : void
+}
+class MatchSummary {
+  - MatchSummary()
+  + {static} snapshot(players : List<Player>) : List<PlayerStats>
+}
+class "MatchSummary.PlayerStats" as PlayerStats <<record>> {
+  + playerNumber : int
+  + livingUnits : int
+  + totalUnits : int
+  + currentHealth : long
+  + maximumHealth : long
+}
+class GameManager {
+  + getPlayers() : List<Player>
+}
+class Player {
+  + getNumber() : int
+  + getCharacters() : List<Character>
+}
+abstract class Character {
+  + isEliminated() : boolean
+  + getCurrentHealth() : int
+  + getMaximumHealth() : int
+}
+ConsoleGame ..> GameManager
+ConsoleGame ..> MatchSummary
+MatchSummary ..> Player
+MatchSummary ..> Character
+MatchSummary ..> PlayerStats : creates
+Player "1" o-- "0..3" Character
+@enduml

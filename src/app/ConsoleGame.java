@@ -11,6 +11,7 @@ import model.Mage;
 import model.Player;
 import model.Warrior;
 import service.GameManager;
+import service.MatchSummary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,6 +54,7 @@ public final class ConsoleGame {
                     case "help": help(); break;
                     case "board": board(); break;
                     case "status": status(); break;
+                    case "summary": summary(); break;
                     case "select":
                         need(args, 2, "select <unit-number>");
                         Character selected = unit(args[1]);
@@ -136,6 +138,7 @@ public final class ConsoleGame {
         for (Player player : game.getPlayers()) if (!player.hasLost()) winner = player;
         System.out.println("\n*** GAME OVER! " + (winner == null ? "Draw." : "Player "
                 + winner.getNumber() + " wins!") + " ***");
+        summary();
         board();
     }
 
@@ -173,6 +176,7 @@ public final class ConsoleGame {
         System.out.println("\nCommands (unit IDs are shown in 'status'):");
         System.out.println("  board             Show the battlefield");
         System.out.println("  status            Show units, HP, positions and inventory");
+        System.out.println("  summary           Show match totals for each player");
         System.out.println("  select 1          Select your character (once per turn)");
         System.out.println("  move 2 0          Move selected character to row 2, column 0");
         System.out.println("  attack 4          Attack enemy unit #4");
@@ -184,6 +188,16 @@ public final class ConsoleGame {
         System.out.println("  quit              Exit game");
         System.out.println("Each turn: choose one character; move once and take one action, in either order.\n");
         status();
+    }
+
+    private void summary() {
+        System.out.println("\nMatch summary | Turn " + turnNumber);
+        for (MatchSummary.PlayerStats stats : MatchSummary.snapshot(game.getPlayers())) {
+            System.out.printf(" Player %d: %d/%d units remaining, HP %d/%d%n",
+                    stats.playerNumber(), stats.livingUnits(), stats.totalUnits(),
+                    stats.currentHealth(), stats.maximumHealth());
+        }
+        System.out.println();
     }
 
     private void status() {
